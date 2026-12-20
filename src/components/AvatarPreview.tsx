@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode, SVGProps } from "react";
 import type { AvatarAppearance } from "../avatar";
 
 /* Chunky 2D cartoon avatar: thick dark outline, flat fills, one soft shade tone per colour. */
@@ -11,6 +11,7 @@ const SOLE = "#f7f3ea";
 const SIDES = [-1, 1] as const;
 
 type HairStyle = AvatarAppearance["hairStyle"];
+export type AvatarPart = "hair" | "face" | "eyes" | "shirt" | "arms" | "trousers" | "shoes";
 
 /** Styles whose hair falls over the ears, so the ears are not drawn. */
 const EARS_HIDDEN: readonly HairStyle[] = ["wavy", "long", "layered", "bob", "dreads", "hijab"];
@@ -381,7 +382,14 @@ function buildHair({ hair, shade: hs, light: hl, stubble, tie }: HairPalette, hi
   };
 }
 
-export function AvatarPreview({ avatar }: { avatar: AvatarAppearance }) {
+interface AvatarPreviewProps {
+  avatar: AvatarAppearance;
+  selectedPart?: AvatarPart;
+  partLabels?: Record<AvatarPart, string>;
+  onSelectPart?: (part: AvatarPart) => void;
+}
+
+export function AvatarPreview({ avatar, selectedPart, partLabels, onSelectPart }: AvatarPreviewProps) {
   // Height changes the legs and overall size, but never the head, so it still reads as a cartoon.
   const tall = Math.min(1, Math.max(0, (avatar.height - 140) / 60));
   const scale = 0.86 + 0.1 * tall;
@@ -434,70 +442,91 @@ export function AvatarPreview({ avatar }: { avatar: AvatarAppearance }) {
     hijabFront,
   )[avatar.hairStyle];
 
+  const selectablePart = (part: AvatarPart): SVGProps<SVGGElement> => {
+    if (!onSelectPart) return {};
+    return {
+      className: `avatar-part${selectedPart === part ? " is-selected" : ""}`,
+      role: "button",
+      tabIndex: 0,
+      "aria-label": partLabels?.[part] ?? part,
+      onClick: () => onSelectPart(part),
+      onKeyDown: (event: KeyboardEvent<SVGGElement>) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelectPart(part);
+        }
+      },
+    };
+  };
+
   return (
-    <svg className="avatar-illustration" viewBox="0 0 200 300" role="img" aria-label="Customizable illustrated class avatar">
+    <svg className="avatar-illustration" viewBox="0 0 200 300" role={onSelectPart ? "group" : "img"} aria-label="Customizable illustrated class avatar">
       <ellipse cx="100" cy={GROUND_Y + 1} rx={56 * scale} ry="8" fill="#2a2420" opacity=".2" />
       <g transform={`translate(100 ${GROUND_Y}) scale(${scale})`} stroke={INK} strokeWidth={OUTLINE} strokeLinecap="round" strokeLinejoin="round">
-        <g transform={`translate(0 ${headY})`}>{hairParts.behind}</g>
+        {hairParts.behind && <g {...selectablePart("hair")} transform={`translate(0 ${headY})`}>{hairParts.behind}</g>}
 
         {/* legs */}
-        <Mirror>
+        <g {...selectablePart("trousers")}><Mirror>
           <rect x="-29" y={hip - 2} width="26" height={legLength + 10} rx="6" fill={jeans} stroke="none" />
           <rect x="-12" y={hip + 4} width="9" height={legLength + 4} fill={jeansShade} stroke="none" />
           <rect x="-29" y={hip - 2} width="26" height={legLength + 10} rx="6" fill="none" />
-        </Mirror>
+        </Mirror></g>
 
         {/* sneakers */}
-        <Mirror>
+        <g {...selectablePart("shoes")}><Mirror>
           <path d="M-5,-20 L-29,-20 L-32,-12 C-43,-11 -44,0 -39,0 L-5,0 Q-2,0 -3,-8 Z" fill={shoes} />
           <path d="M-12,-14 L-23,-14 M-12,-9 L-27,-9" fill="none" stroke={shoesShade} strokeWidth="2" />
           <path d="M-42,-6 L-3.5,-6 L-4,-1 Q-4.5,0 -6,0 L-39,0 C-42,0 -43.5,-3 -42,-6 Z" fill={SOLE} />
-        </Mirror>
+        </Mirror></g>
 
         {/* shirt */}
-        <path d={torso} fill={shirt} stroke="none" />
-        <path d={torsoShade} fill={shirtShade} stroke="none" />
-        <path d={torso} fill="none" />
+        <g {...selectablePart("shirt")}>
+          <path d={torso} fill={shirt} stroke="none" />
+          <path d={torsoShade} fill={shirtShade} stroke="none" />
+          <path d={torso} fill="none" />
+        </g>
 
         {/* arms and hands */}
-        <Mirror>
+        <g {...selectablePart("arms")}><Mirror>
           <path d={armPath} fill="none" stroke={INK} strokeWidth={12 + OUTLINE * 2} />
           <circle cx="-43" cy={handY} r={8.5 + OUTLINE / 2} fill={INK} stroke="none" />
           <path d={armPath} fill="none" stroke={skin} strokeWidth="12" />
           <circle cx="-43" cy={handY} r="8.5" fill={skin} stroke="none" />
           <rect x="-45" y={s + 33} width="10" height="5" fill={skinShade} stroke="none" />
-        </Mirror>
+        </Mirror></g>
 
         {/* sleeves */}
-        <Mirror>
+        <g {...selectablePart("shirt")}><Mirror>
           <path d={sleeve} fill={shirt} />
-        </Mirror>
+        </Mirror></g>
 
         {/* collar */}
-        <path d={`M-15,${s} Q0,${s + 18} 15,${s} Z`} fill={skin} />
+        <g {...selectablePart("face")}><path d={`M-15,${s} Q0,${s + 18} 15,${s} Z`} fill={skin} /></g>
 
         <g transform={`translate(0 ${headY})`}>
-          {hairParts.back}
+          {hairParts.back && <g {...selectablePart("hair")}>{hairParts.back}</g>}
 
           {/* ears */}
           {!EARS_HIDDEN.includes(avatar.hairStyle) && (
-            <Mirror>
+            <g {...selectablePart("face")}><Mirror>
               <circle cx="-46" cy="10" r="7" fill={skin} />
               <path d="M-48,8 Q-45,10 -48,13" fill="none" stroke={skinShade} strokeWidth="2" />
-            </Mirror>
+            </Mirror></g>
           )}
 
           {/* head */}
-          <path d={head} fill={skin} stroke="none" />
-          <path d="M-46,-4 C-46,24 -28,46 0,46 C28,46 46,24 46,-4 C40,22 24,36 0,36 C-24,36 -40,22 -46,-4 Z" fill={skinShade} stroke="none" opacity=".55" />
-          <path d={head} fill="none" />
+          <g {...selectablePart("face")}>
+            <path d={head} fill={skin} stroke="none" />
+            <path d="M-46,-4 C-46,24 -28,46 0,46 C28,46 46,24 46,-4 C40,22 24,36 0,36 C-24,36 -40,22 -46,-4 Z" fill={skinShade} stroke="none" opacity=".55" />
+            <path d={head} fill="none" />
+          </g>
 
           {/* eyes */}
-          <Mirror>
+          <g {...selectablePart("eyes")}><Mirror>
             <ellipse cx="-21" cy="8" rx="5.4" ry="9.2" fill={avatar.eyeColor} strokeWidth="2.4" />
-          </Mirror>
+          </Mirror></g>
 
-          {hairParts.front}
+          <g {...selectablePart("hair")}>{hairParts.front}</g>
         </g>
       </g>
     </svg>
