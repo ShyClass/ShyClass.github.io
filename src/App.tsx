@@ -16,11 +16,10 @@ import pinkTulip from "../Pink Tulipt (1).png";
 const SCENARIO = "savanna";
 const PROGRESSION_GOAL_SECONDS = 1200;
 
-type IconName = "creator" | "class" | "reset" | "pause" | "play" | "settings" | "landscape";
+type IconName = "class" | "reset" | "pause" | "play" | "settings" | "landscape";
 
 function Icon({ name }: { name: IconName }) {
   const paths: Record<IconName, React.ReactNode> = {
-    creator: <><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z" /><path d="M19 3v4M17 5h4" /></>,
     class: <><circle cx="9" cy="8" r="3" /><path d="M3 19v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5" /></>,
     reset: <><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" /><path d="M3 3v5h5" /></>,
     pause: <><path d="M8 5v14M16 5v14" /></>,
@@ -255,13 +254,8 @@ export default function App() {
             Created by Erkhea
           </a>
         </div>
-        <button className="hud-button class-button creator-page-button" type="button" aria-label={t("creatorTab")} aria-haspopup="dialog" aria-expanded={creatorClassOpen && creatorClassTab === "creator"} onClick={() => { setCreatorClassTab("creator"); setCreatorClassOpen(true); }}>
-          <Icon name="creator" />
-          <span>{t("creatorTab")}</span>
-        </button>
         <button className="hud-button class-button" type="button" aria-label={`${t("class")}: ${currentClass?.name ?? t("defaultClass")}`} aria-haspopup="dialog" aria-expanded={creatorClassOpen && creatorClassTab === "class"} onClick={() => { setCreatorClassTab("class"); setCreatorClassOpen(true); }}>
           <Icon name="class" />
-          <span>{t("class")}</span>
         </button>
       </div>
 

@@ -556,18 +556,11 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
   transform: translateY(0);
 }
 .class-button {
-  display: inline-flex;
-  width: auto;
-  min-width: 103px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 14px;
+  width: 50px;
+  min-width: 50px;
+  padding: 0;
   border-radius: 24px;
-  font-size: 13px;
-  font-weight: 650;
 }
-.class-button svg { flex: 0 0 auto; }
 .class-button svg { width: 16px; height: 16px; }
 .pill-button {
   display: inline-flex;
@@ -910,8 +903,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
   position: relative;
   display: grid;
   width: min(820px, 100%);
-  height: min(660px, calc(100dvh - 32px));
-  min-height: min(480px, calc(100dvh - 32px));
+  height: auto;
+  aspect-ratio: 16 / 10;
   max-height: calc(100dvh - 32px);
   grid-template-columns: minmax(0, 1.05fr) minmax(250px, .95fr);
   grid-template-rows: auto minmax(0, 1fr);
@@ -931,49 +924,63 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
   border-radius: 14px;
   background: linear-gradient(180deg, #dce8df 0%, #d1e0d2 43%, #e9e9d8 44%, #f0dfb9 100%);
 }
-.creator-character-editor { display: flex; min-width: 0; flex-direction: column; gap: 14px; padding: 8px 10px 10px 0; overflow-y: auto; }
-.creator-character-editor header h2 { margin: 0; color: #435b48; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 19px; }
-.creator-character-editor header p { margin: 6px 0 0; color: #798579; font-size: 11px; line-height: 1.45; }
-.creator-part-controls { display: flex; flex-direction: column; gap: 14px; padding: 14px; border: 1px solid #e5e4d7; border-radius: 14px; background: rgba(255,255,255,.78); }
-.creator-part-controls h3 { margin: 0; color: #526951; font-size: 13px; }
-.creator-hair-style, .creator-color-options, .creator-height-control { display: flex; flex-direction: column; gap: 8px; color: #667366; font-size: 11px; font-weight: 650; }
-.creator-hair-style select { width: 100%; min-height: 36px; padding: 0 10px; border: 1px solid #dfe4d8; border-radius: 8px; background: #fffef9; color: #465e50; font-size: 11px; }
+.creator-character-editor { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: 8px; padding: 4px 6px; overflow: hidden; }
+.creator-character-editor > header { grid-column: 1 / -1; }
+.creator-character-editor header h2 { margin: 0; color: #435b48; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 16px; }
+.creator-character-editor header p { margin: 3px 0 0; color: #798579; font-size: 10px; line-height: 1.3; }
+.creator-part-controls { display: flex; min-width: 0; flex-direction: column; align-self: start; gap: 8px; padding: 9px; border: 1px solid #e5e4d7; border-radius: 12px; background: rgba(255,255,255,.78); }
+.creator-part-controls h3 { margin: 0; color: #526951; font-size: 12px; }
+.creator-hair-style, .creator-color-options, .creator-height-control { display: flex; min-width: 0; flex-direction: column; gap: 5px; color: #667366; font-size: 10px; font-weight: 650; }
+.creator-hair-style select { width: 100%; min-height: 31px; padding: 0 8px; border: 1px solid #dfe4d8; border-radius: 8px; background: #fffef9; color: #465e50; font-size: 10px; }
 .creator-hair-style select:focus-visible { outline: 3px solid #c5a75f; outline-offset: 2px; }
-.creator-color-swatches { display: flex; flex-wrap: wrap; gap: 9px; }
-.creator-color-swatch { width: 27px; height: 27px; padding: 0; border: 3px solid #fffdf6; border-radius: 50%; background: var(--swatch-color); box-shadow: 0 0 0 1px #d8d9cd; cursor: pointer; }
+.creator-color-swatches { display: flex; flex-wrap: wrap; gap: 7px; }
+.creator-color-swatch { width: 23px; height: 23px; padding: 0; border: 3px solid #fffdf6; border-radius: 50%; background: var(--swatch-color); box-shadow: 0 0 0 1px #d8d9cd; cursor: pointer; }
 .creator-color-swatch:hover { transform: scale(1.1); }
 .creator-color-swatch.is-selected { box-shadow: 0 0 0 2px #718c69; }
 .creator-color-swatch:focus-visible { outline: 3px solid #c5a75f; outline-offset: 3px; }
-.creator-height-control { margin-top: auto; }
+.creator-character-fields { display: flex; min-width: 0; flex-direction: column; align-self: start; justify-content: flex-start; gap: 9px; }
+.creator-height-control { margin: 0; }
 .creator-height-control > span { display: flex; justify-content: space-between; }
 .creator-height-control strong { color: #516d53; }
 .creator-height-control input { width: 100%; margin: 0; accent-color: #718c69; cursor: pointer; }
-.creator-character-name { display: flex; flex-direction: column; gap: 6px; color: #667366; font-size: 11px; font-weight: 650; }
-.creator-character-name input { min-height: 36px; padding: 0 10px; border: 1px solid #dfe4d8; border-radius: 8px; background: #fffef9; color: #465e50; font-size: 11px; }
+.creator-character-name { display: flex; flex-direction: column; gap: 5px; color: #667366; font-size: 10px; font-weight: 650; }
+.creator-character-name input { min-height: 31px; padding: 0 8px; border: 1px solid #dfe4d8; border-radius: 8px; background: #fffef9; color: #465e50; font-size: 10px; }
 .creator-character-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.creator-character-notice { min-height: 16px; margin: 0; color: #668568; font-size: 10px; }
-.creator-class-page { display: flex; min-width: 0; min-height: 0; grid-column: 1 / -1; grid-row: 2; flex-direction: column; gap: 14px; overflow-y: auto; padding: 4px 8px 8px; }
-.creator-class-page > header h2 { margin: 0; color: #435b48; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 19px; }
-.creator-class-page > header p { margin: 5px 0 0; color: #798579; font-size: 11px; }
-.creator-class-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid #e5e4d7; border-radius: 12px; background: rgba(255,255,255,.78); }
-.creator-class-toolbar > label { display: flex; min-width: 180px; flex-direction: column; gap: 5px; color: #667366; font-size: 10px; font-weight: 650; }
-.creator-class-toolbar select { min-height: 34px; padding: 0 8px; border: 1px solid #dfe4d8; border-radius: 8px; background: #fffef9; color: #465e50; }
-.creator-class-toolbar > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.creator-class-toolbar .creator-action-button { min-height: 32px; }
-.creator-class-roster-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #526951; }
-.creator-class-roster-heading h3 { margin: 0; font-size: 13px; }
-.creator-class-roster-heading span { color: #798579; font-size: 10px; }
-.creator-class-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; }
-.creator-class-character { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border: 1px solid #e5e4d7; border-radius: 12px; background: rgba(255,255,255,.78); }
-.creator-class-character > .avatar-illustration { width: 100%; max-height: 145px; }
+.creator-character-actions .creator-action-button { min-height: 30px; padding-inline: 8px; font-size: 9px; }
+.creator-character-notice { margin: 0; color: #668568; font-size: 10px; }
+.creator-class-page { display: grid; min-width: 0; min-height: 0; grid-column: 1 / -1; grid-row: 2; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; overflow: hidden; padding: 2px 6px 6px; }
+.creator-class-header { display: flex; min-width: 0; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 8px; }
+.creator-class-header h2 { min-width: 0; margin: 0; overflow: hidden; color: #435b48; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.creator-class-toolbar { display: flex; min-width: 0; align-items: center; gap: 5px; }
+.creator-class-toolbar select { width: 105px; min-width: 0; height: 30px; padding: 0 6px; border: 1px solid #dfe4d8; border-radius: 7px; background: #fffef9; color: #465e50; font-size: 9px; }
+.creator-class-toolbar .creator-action-button { min-height: 30px; padding-inline: 7px; font-size: 9px; }
+.creator-class-roster-panel { display: flex; min-width: 0; min-height: 0; flex-direction: column; gap: 6px; overflow: hidden; }
+.creator-class-roster-heading { display: flex; align-items: center; gap: 6px; color: #526951; }
+.creator-class-roster-heading h3 { min-width: 0; margin: 0; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.creator-class-roster-heading span { flex: 1 1 auto; color: #798579; font-size: 9px; white-space: nowrap; }
+.creator-class-roster { display: flex; min-width: 0; min-height: 0; max-height: 180px; flex: 0 1 auto; align-items: flex-start; gap: 6px; overflow-x: auto; overflow-y: hidden; }
+.creator-class-character { display: flex; min-width: 90px; flex: 0 0 90px; flex-direction: column; align-items: center; align-self: flex-start; gap: 4px; padding: 6px; overflow: hidden; border: 1px solid #e5e4d7; border-radius: 10px; background: rgba(255,255,255,.78); }
+.creator-class-character > .avatar-illustration { width: 100%; max-height: 95px; }
 .creator-class-character > strong { max-width: 100%; overflow: hidden; color: #435b48; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .creator-class-character > div { display: flex; gap: 8px; }
 .creator-class-character .character-card-button { padding: 4px 7px; border: 1px solid #e4e6d9; border-radius: 7px; background: #fffef9; color: #526951; cursor: pointer; font-size: 10px; }
 .creator-class-character .character-card-button.is-remove { color: #a36a57; }
-.creator-class-empty { display: flex; min-height: 120px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; border: 1px dashed #d7ddce; border-radius: 12px; background: transparent; color: #798579; cursor: pointer; }
-.creator-class-empty strong { font-size: 11px; }
-.creator-class-empty span { font-size: 10px; }
-.creator-class-add-person { align-self: flex-start; }
+.creator-class-empty { display: flex; min-height: 110px; flex: 0 1 110px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 8px; border: 1px dashed #d7ddce; border-radius: 10px; background: transparent; color: #798579; cursor: pointer; }
+.creator-class-empty strong { font-size: 10px; }
+.creator-class-empty span { font-size: 9px; }
+.creator-class-add-person { min-height: 26px !important; padding: 0 6px !important; font-size: 8px !important; white-space: nowrap; }
+.creator-class-sharing { display: grid; min-width: 0; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; align-items: start; gap: 6px; overflow: hidden; }
+.creator-class-share-card { display: flex; min-width: 0; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; overflow: hidden; border: 1px solid #e5e4d7; border-radius: 10px; background: rgba(255,255,255,.78); }
+.creator-class-share-card h3 { margin: 0; color: #526951; font-size: 10px; line-height: 1.2; }
+.creator-class-share-card .avatar-code-field input { text-transform: uppercase; }
+.creator-class-share-card .avatar-code-field { gap: 3px; font-size: 9px; }
+.creator-class-share-card .avatar-code-field input { min-height: 29px; padding: 3px 6px; font-size: 9px; }
+.creator-class-share-card form { display: flex; min-height: 0; flex-direction: column; align-items: stretch; gap: 6px; }
+.creator-class-share-card .creator-action-button { min-height: 28px; padding-inline: 6px; font-size: 8px; }
+.creator-saved-class-code { display: flex; flex-direction: column; gap: 3px; padding: 6px; border-radius: 8px; background: #f1f4eb; color: #667366; font-size: 8px; }
+.creator-saved-class-code strong { color: #435b48; font-family: Consolas, monospace; font-size: 12px; letter-spacing: .1em; }
+.creator-class-notice { min-height: 14px; grid-column: 1 / -1; margin: 0; color: #668568; font-size: 9px; }
+.creator-class-notice.is-error { color: #a36a57; }
 .avatar-part { cursor: pointer; }
 .creator-character-display::before,
 .creator-character-display::after {
@@ -994,16 +1001,14 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
   .creator-character-dialog {
     width: min(520px, 100%);
     height: min(850px, calc(100dvh - 32px));
+    aspect-ratio: auto;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(260px, 1fr) auto;
     overflow-y: auto;
   }
   .creator-character-editor { padding: 4px 6px 8px; overflow: visible; }
   .creator-class-page { grid-row: 2; }
+  .creator-class-sharing { grid-template-columns: minmax(0, 1fr); }
   .creator-character-display > .avatar-illustration { max-height: 100%; }
-}
-
-@media (max-width: 620px) {
-  .class-button { width: auto; min-width: 76px; padding: 0 8px; font-size: 11px; }
 }
 
