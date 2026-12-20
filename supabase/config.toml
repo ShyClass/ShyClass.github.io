@@ -1,0 +1,2 @@
+[functions.class-share]
+verify_jwt = false

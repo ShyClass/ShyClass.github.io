@@ -1,0 +1,77 @@
+SCIENCE SANCTUARY - REMAINING SETUP
+
+The character editor, local browser persistence, class-code UI, Supabase client,
+database migration, and Edge Function source are already in the project.
+The Supabase cloud resources have NOT been deployed, so cross-device sharing
+will not work until the steps below are completed.
+
+1. CREATE THE SUPABASE DATABASE TABLES
+
+   Open the Supabase project's SQL Editor and run:
+   supabase/migrations/20261220000000_class_shares.sql
+
+   This creates the class-share and rate-limit tables, enables Row Level
+   Security, and limits direct table access to the server-side service role.
+
+2. DEPLOY THE CLASS-SHARE EDGE FUNCTION
+
+   Install the Supabase CLI if needed, authenticate, link the project, and
+   deploy the function from the project root:
+
+   supabase login
+   supabase link --project-ref wvxdmflavmkfnvigcwen
+   supabase functions deploy class-share
+
+   The project's Edge Function environment must provide its standard
+   SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY values. Keep the service-role
+   key server-side; never put it in a VITE_ variable or browser code.
+   The function configuration disables JWT verification for this public-code
+   endpoint; requests are rate-limited and class data is validated server-side.
+
+3. CONFIGURE THE FRONTEND ENVIRONMENT
+
+   Local development is configured in the ignored .env.local file. Do not add
+   that file or its values to source control.
+
+   Add these variables to the production hosting environment as well:
+   VITE_SUPABASE_URL
+   VITE_SUPABASE_ANON_KEY
+
+   The frontend key is publishable/anon only. Rebuild and redeploy the site
+   after adding or changing frontend environment variables.
+
+4. VERIFY LOCAL PERSISTENCE
+
+   - Create and name a character, then save it.
+   - Confirm it appears in the Class tab.
+   - Refresh or close and reopen the browser; confirm the character remains.
+   - Confirm newly saved characters appear on the left.
+   - Confirm the roster scrolls horizontally with the mouse wheel.
+   - Confirm saving without a character name is rejected.
+
+5. VERIFY CLOUD SHARING ACROSS DEVICES
+
+   - Save a class with a blank code and confirm a seven-character code is
+     generated.
+   - Save another class using a custom seven-character code.
+   - On a different browser or device, enter each code and load the class.
+   - Confirm names and avatar appearances load and remain saved locally after
+     refreshing that browser.
+   - Confirm invalid codes, missing classes, duplicate save codes, and
+     excessive requests show clear errors.
+
+SHARING AND PRIVACY NOTES
+
+- Anyone who knows a class code can load that class. Use nicknames or initials
+  rather than sensitive student information.
+- Photos are not part of the shared class data.
+- Saving a class creates a new code. A code already in use cannot be
+  overwritten; choose a different code to save an updated roster.
+
+CURRENT VERIFICATION
+
+- TypeScript check, 18 unit tests, production build, and Edge Function
+  TypeScript syntax check have passed.
+- The Supabase project endpoint is reachable, but the live class table was not
+  found during testing. The Supabase CLI is not installed in this environment,
+  so database deployment and cross-device save/load testing remain outstanding.
